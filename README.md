@@ -31,8 +31,8 @@ cp .env.template .env
 
 3. Fill in the required values in the `.env` file:
    - `DOCKERCONFDIR`: Directory for container configuration files
-   - `DOCKERSTORAGEDIR`: Directory for storage (if needed)
    - `PUID`: Your user's ID (run `id -u` to find it)
+   - `PGID`: Your user's group ID (run `id -g` to find it)
    - `TZ`: Your timezone (e.g., Europe/Paris)
    - `TUNNEL_TOKEN`: Cloudflare tunnel token
 

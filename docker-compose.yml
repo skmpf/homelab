@@ -1,5 +1,6 @@
 x-environment: &default-environment
   PUID: ${PUID}
+  PGID: ${PGID}
   TZ: ${TZ}
 
 x-common: &common
@@ -19,12 +20,11 @@ services:
     <<: *common
     image: fnsys/dockhand:latest
     container_name: dockhand
-    restart: unless-stopped
     ports:
       - 3004:3000
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - dockhand_data:/app/data
+      - ${DOCKERCONFDIR}/dockhand:/app/data
 
   uptime-kuma:
     <<: *common
@@ -52,5 +52,3 @@ services:
     environment:
       <<: [*default-environment]
 
-volumes:
-  dockhand_data:
